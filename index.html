@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <title>Todo Task - DOM</title>
+</head>
+
+<body>
+    <div class="input-container">
+    <input type="text" id="input" placeholder="Enter Task....">
+    <button id="addTask">Add</button>
+</div>
+    <ul id="show">
+
+    </ul>
+
+    <script>
+        let ul = document.getElementById('show');
+        let addBtn = document.getElementById('addTask');
+
+        addBtn.addEventListener('click', () => {
+
+            let inputField = document.getElementById('input');
+            let taskField = inputField.value;
+
+
+            if (taskField.trim() == "") {
+                Swal.fire({
+                    title: 'Task Required',
+                    text: 'Please enter the task description to proceed.',
+                    icon: 'warning',
+                    confirmButtonColor: '#2c3e50',
+                    confirmButtonText: 'Okay'
+                });
+                return;
+            }
+            let li = document.createElement('li');
+
+            let span = document.createElement('span')
+            span.innerText = taskField;
+            li.appendChild(span);
+
+            let editBtn = document.createElement('button');
+            editBtn.innerText = "EDIT";
+            editBtn.setAttribute('onclick', 'edit(this)');
+            li.appendChild(editBtn)
+
+            let delBtn = document.createElement('button');
+            delBtn.innerText = "DELETE";
+            delBtn.setAttribute('onclick', 'del(this)');
+            li.appendChild(delBtn)
+
+            ul.appendChild(li)
+            inputField.value = "";
+        })
+        function del(a) {
+            let li = a.parentElement;
+            li.remove();
+        }
+        function edit(b){
+            let li = b.parentElement;
+            let span = li.querySelector('span');
+            let currentText = span.innerText;
+
+            Swal.fire({
+                title: 'Edit Task',
+                input: 'text',
+                inputValue: currentText,
+                showCancelButton: true
+            }).then((result) => {
+                if(result.value){
+                    span.innerText = result.value
+                }
+            })
+        }
+
+    </script>
+</body>
+
+</html>
